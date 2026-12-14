@@ -1,0 +1,94 @@
+
+clambda:
+(seq
+  (let
+    (clos
+       (closure 
+         (fun camlSplit_optional_args.letrec_def_274:int 2  *opt* x[int]
+           (let (a:int (if (isint *opt*) 1 (field_imm 0 *opt*)))
+             (apply* camlSplit_optional_args.letrec_def_inner_333  a x)))
+         (fun camlSplit_optional_args.letrec_def_inner_333:int 2  a x
+           (+ a x)) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlSplit_optional_args)
+      (offset clos 0)))
+  (let
+    (let_bound
+       (closure 
+         (fun camlSplit_optional_args.let_bound_279 1  n[int]
+           (let
+             (clos
+                (closure 
+                  (fun camlSplit_optional_args.f_282:int 2  *opt* y[int] env
+                    (let (b:int (if (isint *opt*) 2 (field_imm 0 *opt*)))
+                      (apply* camlSplit_optional_args.f_inner_330  b y
+                        (offset env 4))))
+                  (fun camlSplit_optional_args.f_inner_330:int 2  b y env
+                    (+ (+ b y) (field_imm 3 env))) 
+                  n))
+             (makeblock 0 (*,int) (offset clos 0)
+               (let (b:int 2)
+                 (apply* camlSplit_optional_args.f_inner_330  b 1
+                   (offset (offset clos 0) 4)))))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlSplit_optional_args)
+      let_bound))
+  (let
+    (value_position
+       (closure 
+         (fun camlSplit_optional_args.value_position_287 1  n[int]
+           (let
+             (clos
+                (closure 
+                  (fun camlSplit_optional_args.fun_329:int 2
+                     *opt* z[int] env
+                    (let (c:int (if (isint *opt*) 3 (field_imm 0 *opt*)))
+                      (apply* camlSplit_optional_args.fun_inner_326  c z
+                        (offset env 4))))
+                  (fun camlSplit_optional_args.fun_inner_326:int 2  c z env
+                    (+ (+ c z) (field_imm 3 env))) 
+                  n))
+             (offset clos 0))) ))
+    (setfield_ptr(root-init) 2 (read_symbol camlSplit_optional_args)
+      value_position))
+  (let
+    (clos
+       (closure 
+         (fun camlSplit_optional_args.singleton_293:int 2  *opt* n[int]
+           (let (d:int (if (isint *opt*) 4 (field_imm 0 *opt*)))
+             (if (== n 0) d
+               (apply* camlSplit_optional_args.singleton_293 
+                 (makeblock 0 (int) d) (- n 1))))) ))
+    (setfield_ptr(root-init) 3 (read_symbol camlSplit_optional_args)
+      (offset clos 0)))
+  (let
+    (clos
+       (closure 
+         (fun camlSplit_optional_args.pair_297:int 2  *opt* n[int]
+           (let (e:int (if (isint *opt*) 5 (field_imm 0 *opt*)))
+             (apply* camlSplit_optional_args.pair_inner_320  e n)))
+         (fun camlSplit_optional_args.pair_inner_320:int 2  e n
+           (if (== n 0) e
+             (apply* camlSplit_optional_args.other_298 
+               (makeblock 0 (int) (- n 1)) (- n 1))))
+         (fun camlSplit_optional_args.other_298:int 2  *opt* n[int]
+           (let (f:int (if (isint *opt*) 6 (field_imm 0 *opt*)))
+             (apply* camlSplit_optional_args.other_inner_323  f n)))
+         (fun camlSplit_optional_args.other_inner_323:int 2  f n
+           (if (== n 1) f
+             (let (n (- n 1) *opt* (- n 1) e:int *opt*)
+               (apply* camlSplit_optional_args.pair_inner_320  e n)))) ))
+    (seq
+      (setfield_ptr(root-init) 4 (read_symbol camlSplit_optional_args)
+        (offset clos 0))
+      (setfield_ptr(root-init) 5 (read_symbol camlSplit_optional_args)
+        (offset clos 8))))
+  (let
+    (clos
+       (closure 
+         (fun camlSplit_optional_args.never_305:int 2  *opt* x[int]
+           (let (g:int (if (isint *opt*) 7 (field_imm 0 *opt*)))
+             (apply* camlSplit_optional_args.never_inner_317  g x)))
+         (fun camlSplit_optional_args.never_inner_317:int 2  g x (+ g x)) ))
+    (setfield_ptr(root-init) 6 (read_symbol camlSplit_optional_args)
+      (offset clos 0)))
+  0)
+

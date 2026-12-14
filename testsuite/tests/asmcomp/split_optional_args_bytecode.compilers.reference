@@ -1,0 +1,14 @@
+(setglobal Split_optional_args_bytecode!
+  (let
+    (plain =
+       (function *opt* x[int] : int
+         (let (a =[int] (if *opt* (field_imm 0 *opt*) 1)) (+ a x)))
+     let_bound =
+       (function n[int]
+         (let
+           (f =
+              (function *opt* y[int] : int
+                (let (b =[int] (if *opt* (field_imm 0 *opt*) 2))
+                  (+ (+ b y) n))))
+           (makeblock 0 (*,int) f (apply f 0 1)))))
+    (makeblock 0 plain let_bound)))
